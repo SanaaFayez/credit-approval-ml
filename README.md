@@ -133,6 +133,3 @@ Dockerfile
 
 Quinlan, J. (1987). *Credit Approval* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5FS30](https://doi.org/10.24432/C5FS30). [Dataset documentation](https://archive.ics.uci.edu/dataset/27/credit+approval). CC BY 4.0; original dataset file included with attribution in `data/README.md`.
 
-## Project Context
-
-Based on the original Model Deployment coursework by Sanaa Fayez Ismail under Dr. Omar Mokhtar. This portfolio extension was prepared with AI assistance, with new public-data experiments, tests, interface and documentation. It is a separate educational benchmark, not an assertion that the original loan dataset achieved these results or that the system was commercially deployed.
