@@ -1,0 +1,78 @@
+{
+  "source": "UCI Credit Approval (Quinlan, 1987)",
+  "dataset_sha256": "fff49bc186cbddb3ace7371d40d9fbbb3af4f126019c13ff3f562249b1454f4d",
+  "seed": 42,
+  "rows": 690,
+  "train_rows": 552,
+  "test_rows": 138,
+  "missing_cells": 67,
+  "class_counts": {
+    "-": 383,
+    "+": 307
+  },
+  "train_class_counts": {
+    "-": 306,
+    "+": 246
+  },
+  "test_class_counts": {
+    "-": 77,
+    "+": 61
+  },
+  "models": {
+    "Majority-class baseline": {
+      "cv_balanced_accuracy_mean": 0.5,
+      "cv_balanced_accuracy_std": 0.0,
+      "cv_roc_auc_mean": 0.5,
+      "cv_macro_f1_mean": 0.35664162085547246
+    },
+    "Logistic regression": {
+      "cv_balanced_accuracy_mean": 0.8508127650848811,
+      "cv_balanced_accuracy_std": 0.02876531985597506,
+      "cv_roc_auc_mean": 0.9143569432003366,
+      "cv_macro_f1_mean": 0.8498589126822209
+    },
+    "Random forest": {
+      "cv_balanced_accuracy_mean": 0.8548819866391824,
+      "cv_balanced_accuracy_std": 0.019037777381392944,
+      "cv_roc_auc_mean": 0.9245394403134073,
+      "cv_macro_f1_mean": 0.8561032428012169
+    }
+  },
+  "selected_model": "Random forest",
+  "holdout_selected": {
+    "accuracy": 0.8985507246376812,
+    "balanced_accuracy": 0.8954651905471578,
+    "precision_positive": 0.8983050847457628,
+    "recall_positive": 0.8688524590163934,
+    "macro_f1": 0.8967948717948717,
+    "roc_auc": 0.9665744091973599,
+    "confusion_matrix": [
+      [
+        71,
+        6
+      ],
+      [
+        8,
+        53
+      ]
+    ]
+  },
+  "holdout_baseline": {
+    "accuracy": 0.5579710144927537,
+    "balanced_accuracy": 0.5,
+    "precision_positive": 0.0,
+    "recall_positive": 0.0,
+    "macro_f1": 0.3581395348837209,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        77,
+        0
+      ],
+      [
+        61,
+        0
+      ]
+    ]
+  }
+}

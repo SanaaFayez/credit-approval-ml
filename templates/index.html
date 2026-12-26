@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Credit Approval · ML Benchmark</title>
+ <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+<header><div class="eyebrow">SANAA FAYEZ ISMAIL / ML DEPLOYMENT PORTFOLIO</div>
+<h1>Credit approval benchmark</h1>
+<p>Reproducible classification using the anonymized UCI dataset. Educational research prototype only; never use for actual credit or loan decisions.</p></header>
+<section class="cards">
+<article><small>Historical benchmark records</small><strong>{{ metrics.rows }}</strong><span>{{ metrics.train_rows }} training / {{ metrics.test_rows }} held out</span></article>
+<article><small>Selected model</small><strong class="model">{{ metrics.selected_model }}</strong><span>5-fold training-only model selection</span></article>
+<article><small>Test balanced accuracy</small><strong>{{ '%.1f'|format(metrics.holdout_selected.balanced_accuracy*100) }}%</strong><span>Baseline {{ '%.1f'|format(metrics.holdout_baseline.balanced_accuracy*100) }}%</span></article>
+<article><small>Test ROC-AUC</small><strong>{{ '%.3f'|format(metrics.holdout_selected.roc_auc) }}</strong><span>Holdout, not production performance</span></article>
+</section>
+<div class="grid">
+<section class="panel">
+<h2>Cross-validation comparison</h2><p class="muted">Five folds on training rows only; balanced accuracy mean ± standard deviation.</p>
+{% for name, m in metrics.models.items() %}
+<div class="barrow"><div><b>{{ name }}</b><span>{{ '%.1f'|format(m.cv_balanced_accuracy_mean*100) }} ± {{ '%.1f'|format(m.cv_balanced_accuracy_std*100) }}%</span></div>
+<div class="track"><div class="bar" style="width:{{ m.cv_balanced_accuracy_mean*100 }}%"></div></div></div>
+{% endfor %}
+<h3>Held-out confusion matrix</h3>
+<table><thead><tr><th>True / predicted</th><th>−</th><th>+</th></tr></thead><tbody>
+<tr><th>−</th><td>{{ metrics.holdout_selected.confusion_matrix[0][0] }}</td><td>{{ metrics.holdout_selected.confusion_matrix[0][1] }}</td></tr>
+<tr><th>+</th><td>{{ metrics.holdout_selected.confusion_matrix[1][0] }}</td><td>{{ metrics.holdout_selected.confusion_matrix[1][1] }}</td></tr>
+</tbody></table><p class="muted">Macro F1: {{ '%.3f'|format(metrics.holdout_selected.macro_f1) }} · Accuracy: {{ '%.1f'|format(metrics.holdout_selected.accuracy*100) }}%</p>
+</section>
+<section class="panel">
+<h2>Inference sandbox</h2>
+<p class="muted">Pick a fictional combination of anonymous attributes A1–A15. No real applicant data is accepted. Symbols have no disclosed meaning.</p>
+<form action="{{ url_for('predict') }}" method="post">
+<label for="example">Fictional example</label><select id="example" name="example">
+{% for k in examples %}<option value="{{ k }}"{% if k == selected_example %} selected{% endif %}>Example {{ k|capitalize }}</option>{% endfor %}
+</select><button type="submit">Run model inference</button></form>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if result %}<div class="result" role="status">Predicted benchmark label <strong>{{ result }}</strong><p>Anonymous historical class, not a credit determination.</p></div>
+<details open><summary>Inspect encoded inputs</summary><div class="features">{% for f in features %}<span>{{ f }} <b>{{ values[loop.index0] }}</b></span>{% endfor %}</div></details>{% endif %}
+</section>
+</div>
+<footer>Dataset: <a href="https://doi.org/10.24432/C5FS30">Quinlan, UCI Credit Approval (1987)</a> · CC BY 4.0. The dataset is old and attribute meanings are anonymized. Bias and generalization cannot be established.</footer>
+</main>
+</body>
+</html>
